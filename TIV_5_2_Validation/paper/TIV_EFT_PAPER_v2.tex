@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\title{A finite-range, finite-memory scalar dark-sector model:\\
+spectral window, Boltzmann implementation, and first confrontation\\
+with Planck 2018 and eBOSS DR16 data}
+\author{Working draft v2 (corrected), prepared from the TIV~5.2 validation programme}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We revisit the effective dark-sector model of TIV~5.2 \cite{TIV52}: a scalar with a resolvent-type nonlocal
+term $(1-\xi_I^2\Box)^{-1}$, a finite relaxation time $\tau_I$, and the observable parameterization
+$\mu=1+\beta_I^2k^2/(k^2+k_*^2)$, $\gamma=1-\eta_Ik^2/(k^2+k_*^2)$, $k_*=a/L_I$.
+(i) The quadratic flat-space spectrum is healthy only for $\alpha<0$, $|\alpha|<m^2\xi_I^2$; this sign is the one
+obtained by integrating out a positive-norm scalar of mass $1/\xi_I$.
+(ii) The telegraph equation follows \emph{exactly} from a single exponential memory kernel (Cattaneo form), with
+$\tau_I$ the correlation time of the eliminated mode; the covariant reading of the telegraph equation is automatically
+subluminal.
+(iii) The parameters $\beta_I,\eta_I$ do not arise from the minimally coupled action; an explicit matter coupling is
+required, after which the static parameterization coincides with the Bertschinger--Zukin form with $s=-2$ and, for
+$\eta_I=2\beta_I^2/(1+\beta_I^2)$, with a Yukawa scalar--tensor theory.
+(iv) We implement the parameterization in MGCAMB, validate it against an independent quasi-static solver, and
+confront it with Planck 2018 lensing, Planck high-$\ell$ TTTEEE and eBOSS DR16 BAO+RSD data.
+The pilot amplitude $\beta_I=0.1$ is allowed in all readings ($\Delta\chi^2=-0.8$ to $-1.9$ relative to $\Lambda$CDM); at $\approx2\sigma$ we find $\beta_I\lesssim0.20$ for an onset at $z\approx50$ and $\beta_I\lesssim1.0$ for $A\propto\Omega_{\rm DE}$, with Planck lensing as the limiting probe. The mild preference for $\beta_I>0$ is driven by the Planck PR3 high-$\ell$ lensing-smoothing excess and one eBOSS quasar point, and is not significant.
+(v) In linear theory any causal memory is exactly equivalent to an instantaneous $\mu_{\rm eff}(k,a)$. In the
+late-onset reading the memory removes a robust, onset-independent fraction of the modified-gravity enhancement on
+large scales (15--20\% at $k=0.1\,h\,$Mpc$^{-1}$ for $\tau_I=0.3$\,Gyr, $\simeq50\%$ for 1\,Gyr), i.e.\ $|\Delta P/P|$
+up to 1.5\% at $\beta_I=0.1$ --- the only candidate model-specific signature; whether it is degenerate with a static
+shift of $L_I$ remains to be tested.
+No result here constitutes a detection; the model is an admissible, not yet distinguished, member of the
+massive scalar--tensor class.
+\end{abstract}
+
+\section{Scope and status labels}
+We test a specific effective realization, not the broader informational ontology. Labels: \textsc{derived},
+\textsc{numerically verified}, \textsc{phenomenological}, \textsc{assumed}, \textsc{unresolved}.
+This draft supersedes v1, whose Boltzmann and forecast numbers were affected by unit, integration-range and
+reference-model errors (documented in the accompanying audit).
+
+\section{Model}
+The action of Ref.~\cite{TIV52} is
+\begin{equation}
+S=\int d^4x\sqrt{-g}\Big[\tfrac{M_{\rm Pl}^2}{2}R-\tfrac{Z}{2}(\nabla I)^2-\tfrac{\alpha}{2\xi_I^2}\,I\,(1-\xi_I^2\Box)^{-1}I-V(I)\Big].
+\label{eq:action}
+\end{equation}
+The scalar is minimally coupled. At linear order around a homogeneous background it sources no anisotropic
+stress, and its contribution to the Poisson equation is through $\delta\rho_I\propto(1+w_I)$, largest on scales
+above its sound horizon. We verified with a fluid of $w=-0.95$ that this effect is $\le0.3\%$ and peaks at
+$k\lesssim0.01\,h\,$Mpc$^{-1}$, the opposite scale dependence to the observable parameterization
+\begin{equation}
+\mu=1+\beta_I^2A(a)F,\quad \gamma=1-\eta_IA(a)F,\quad F=\frac{k^2}{k^2+a^2/L_I^2},\quad L_I^2=\xi_I^2+(c_I c\,\tau_I)^2 .
+\label{eq:mugamma}
+\end{equation}
+Hence Eq.~(\ref{eq:mugamma}) is \textsc{phenomenological}: it requires a matter coupling (e.g.\ a conformal factor
+$A(I)$ in the matter metric) absent from (\ref{eq:action}). With such a coupling, the static Eq.~(\ref{eq:mugamma})
+is identical to the Bertschinger--Zukin form \cite{BZ08} with $B_1=1+\beta_I^2$, $B_2=1-\eta_I$, $\lambda_1=\lambda_2=L_I$,
+$s=-2$, and for $\eta_I=2\beta_I^2/(1+\beta_I^2)$ it reproduces a Yukawa scalar--tensor model up to an
+$O(\beta_I^2)$ shift of the $\gamma$ transition (symbolic check). The time dependence $A(a)$ is not specified in
+\cite{TIV52}; we study $A=\Omega_{\rm DE}(a)/\Omega_{\rm DE,0}$ (``$n=1$'') and a smooth late onset
+$A=[1+(a_{\rm on}/a)^4]^{-1}$ (``late'', $a_{\rm on}=0.02$).
+If the field couples to baryons without screening, $\gamma(k\to\infty)=1-\eta_I$ is the PPN parameter and the
+Cassini bound \cite{Cassini} would require $|\eta_I|\lesssim2\times10^{-5}$; cosmological $\eta_I\sim10^{-2}$ needs
+screening \cite{KW04,HS07} or a dark-matter-only coupling \cite{Amendola00}.
+
+\section{Spectral window}
+With $x=\xi_I^2s$, $\mu=m^2\xi_I^2/Z$, $g=\alpha/Z$, poles solve $(x-\mu)(1-x)=g$; residues
+$\rho_\pm=(x_\pm-1)/(\pm\sqrt\Delta)$, $\rho_++\rho_-=1$, $(x_+-1)(x_--1)=g$. Two positive-residue, non-tachyonic
+poles require $\mu>0$, $-\mu<g<0$ (\textsc{derived}). Matching $K(s)=Zs-m^2-c^2/(s-\xi_I^{-2})$ gives
+$c^2=-\alpha/\xi_I^4$: the window is precisely the case of a real mixing with a positive-norm heavy state of mass
+$1/\xi_I$. Quantum status beyond residues requires a prescription and quantization \cite{FMM13}
+(\textsc{unresolved}).
+
+\section{Memory and causality}
+\paragraph{Exact telegraph from one memory mode.} For $\dot\phi=-\gamma_0\phi-g\chi$, $\dot\chi=-\mu\chi+g\phi$,
+elimination of $\chi$ gives exactly $\tau_I\ddot\phi+\dot\phi+\Gamma\phi=0$ with $\tau_I=1/(\mu+\gamma_0)$,
+$\Gamma=(\mu\gamma_0+g^2)/(\mu+\gamma_0)$ (Cattaneo/Maxwell memory \cite{JP89}; Mori--Zwanzig \cite{Zwanzig61,Mori65}).
+For several modes the gradient expansion gives $\tau_I=\sum g^2\mu^{-3}/(1-\sum g^2\mu^{-2})$.
+\paragraph{Covariant telegraph equation.} Substituting $\Box=-\partial_t^2-3H\partial_t+a^{-2}\nabla^2$ into
+$\tau_ID_t^2I+D_tI=c_I^2\Box I-V'$ gives $(\tau_I+c_I^2)\ddot I+(1+3Hc_I^2)\dot I+c_I^2k^2a^{-2}I=-V'$, i.e.
+$c_{\rm eff}^2=c_I^2/(\tau_I+c_I^2)<1$; here $[c_I^2]=$\,time (a diffusivity), whereas in Eq.~(\ref{eq:mugamma})
+$c_I$ is a speed --- the two uses must be reconciled.
+\paragraph{Equivalence theorem.} If the memory acts linearly on the modified source, $X=(\mu_s-1)\delta$ filtered
+by a causal kernel, then $\mu_{\rm eff}=1+X/\delta$ is independent of the initial amplitude (verified to $10^{-12}$),
+so any linear memory is reproduced exactly by an instantaneous $\mu_{\rm eff}(k,a)$ for growing-mode observables.
+
+\section{Implementation and validation}
+Eq.~(\ref{eq:mugamma}) was implemented in the user slot of MGCAMB \cite{Zhao09,Hojjati11,Zucca19,Wang23} with
+analytic conformal-time derivatives. Checks: (a) $\beta_I=\eta_I=0$ reproduces CAMB \cite{CAMB}
+($C_\ell^{TT}$ to $10^{-6}$, $\sigma_8$ and $f\sigma_8$ to $10^{-6}$); (b) $P(k)$ ratios agree with an independent
+quasi-static solver to 1--3\% of the effect for $k\le0.5\,h\,$Mpc$^{-1}$; (c) a pure slip leaves $\sigma_8$ unchanged
+($\le0.015\%$) and lowers $C_L^{\phi\phi}$; (d) CLASS (hi\_class \cite{hiclass}) and CAMB agree to 0.2\% in
+$\Lambda$CDM. An abrupt switch-on ($A=1$ for $a>a_{\rm GR}$) is \emph{not} handled correctly by the
+synchronous-gauge equations (effect underestimated by $\sim40\%$, spurious slip-induced growth); only smooth onsets
+are used.
+
+\section{Signal size}
+\begin{table}[h]\centering\small
+\begin{tabular}{llcccc}\toprule
+$\beta_I$ & $A(a)$ & $\Delta f\sigma_8(z{=}0.5)$ & $\Delta P(k{=}0.3)$ & $\Delta C_{L=400}^{\phi\phi}$ & $\max\Delta C_{\ell\le50}^{TT}$\\\midrule
+0.1 & $n=1$ & $+0.08\%$ & $+0.05\%$ & $+0.13\%$ & $<0.01\%$\\
+0.1 & late & $+1.7\%$ & $+3.2\%$ & $+3.1\%$ & $0.06\%$\\
+0.2 & $n=1$ & $+0.33\%$ & $+0.19\%$ & $+0.54\%$ & $<0.01\%$\\
+0.2 & late & $+6.9\%$ & $+13.3\%$ & $+13.1\%$ & $0.22\%$\\\bottomrule
+\end{tabular}
+\caption{MGCAMB-TIV, $L_I=2\,h^{-1}$Mpc, $\eta_I=0$. The unspecified $A(a)$ changes all signals by $\times20$--30.
+With $c_I=1$ and $\tau_I=0.1$--1\,Gyr, $k_*(z=0)=0.05$--$0.005\,h\,$Mpc$^{-1}$; a knee at 0.3--1\,$h\,$Mpc$^{-1}$
+requires $c_I\lesssim0.015/\tau_I[\mathrm{Gyr}]$.}
+\end{table}
+
+\section{Confrontation with data}
+Likelihoods: Planck 2018 lensing \cite{Planck18VIII}, Planck 2018 high-$\ell$ TTTEEE plik-lite \cite{Planck18V},
+eBOSS DR16 LRG and QSO BAO+RSD with full covariances \cite{eBOSS21}, through Cobaya \cite{Cobaya}. We profile over
+$\ln A_s$, $\omega_c$ and $A_{\rm planck}$ (Gauss--Newton steps from the $\Lambda$CDM Hessian with exact
+re-evaluation) and fix $\omega_b,n_s,H_0,\tau$ to Planck 2018 values \cite{Planck18VI}.
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}\toprule
+$\beta_I$ & late, $a_{\rm on}=0.02$ & late, $a_{\rm on}=0.1$ & $A\propto\Omega_{\rm DE}$\\\midrule
+0.05 & $-0.59$ & $-0.23$ & --\\
+0.10 & $-1.83$ & $-0.85$ & --\\
+0.10, $\eta_I=2\beta_I^2$ & $-1.87$ & $-0.77$ & --\\
+0.15 & $-2.12$ & $-1.69$ & --\\
+0.20 & $+1.45$ & $-2.42$ & --\\
+0.25 & $+13.5$ & -- & --\\
+0.30 & $+40.8$ & -- & $-0.54$\\
+0.50 / 0.70 & -- & -- & $-1.18$ / $-1.28$\\
+1.0 / 1.4 & -- & -- & $+2.6$ / $+30.9$\\\bottomrule
+\end{tabular}
+\caption{Profile $\Delta\chi^2$ relative to $\Lambda$CDM ($\chi^2_{\Lambda\rm CDM}=609.20$), $L_I=2\,h^{-1}$Mpc.
+Breakdown at $a_{\rm on}=0.02$, $\beta_I=0.15$: Planck lensing $+3.3$, plik-lite $-2.95$, eBOSS QSO $-2.7$, LRG $+0.25$.}
+\end{table}
+Caveats: halofit \cite{Takahashi12} for the nonlinear lensing correction; eBOSS $f\sigma_8$ from $\Lambda$CDM-template
+fits; profile, not MCMC.
+
+\section{Distinguishability forecast}
+Stage-IV-like vector: $f\sigma_8$ in ten bins ($z=0.15$--1.95, 1\%), $D_M/r_d$ (0.3\%), $C_L^{\phi\phi}$
+($L=30$--1000, $f_{\rm sky}=0.4$, CMB-S4-like noise), CMB priors on $\ln A_s$, $\omega_c$. Competitors fitted to the
+noiseless TIV vector: $\Lambda$CDM; $k$-essence (CAMB fluid, $w_0$, $c_s^2$ free); Yukawa scalar--tensor
+($\beta$, $L$ free, $\eta=2\beta^2/(1+\beta^2)$).
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+TIV truth & $\chi^2$ vs fiducial $\Lambda$CDM & $\Lambda$CDM fit & $k$-essence fit & Yukawa ST fit\\\midrule
+late, $\beta_I=0.05$ & 10.1 & 0.34 & 0.33 & 0.05\\
+late, $\beta_I=0.1$ & 158 & 5.35 & 5.29 & 0.82\\
+late, $\beta_I=0.1$, $\eta_I=\beta_I^2$ & 120 & 4.53 & 4.51 & 0.14\\
+$A\propto\Omega_{\rm DE}$, $\beta_I=0.3$ & 34 & 2.83 & 2.63 & 1.16\\
+$A\propto\Omega_{\rm DE}$, $\beta_I=0.5$ & 263 & 22.6 & 21.1 & $\le6.1$\\\bottomrule
+\end{tabular}
+\caption{Minimum $\chi^2$ of competitors fitted to the noiseless TIV vector (Nelder--Mead; upper bounds).
+The fitted $k$-essence returns $w_0\to-1$ and does no better than $\Lambda$CDM; the Yukawa scalar--tensor model is
+degenerate with TIV ($\Delta\chi^2\le1.2$ in realistic cases), absorbing the knee by shifting $L$.}
+\end{table}
+Verdict (assignment rule): partially distinguishable from $\Lambda$CDM and $k$-essence (marginal at the pilot
+amplitude, clear for $\beta_I\gtrsim0.15$), degenerate with the massive scalar--tensor branch.
+Alpha-basis Horndeski (hi\_class, \texttt{propto\_omega} \cite{BS14}) gives a scale-independent enhancement
+(1.0084 from $k=0.01$ to $1\,h\,$Mpc$^{-1}$), so the knee distinguishes the model from massless Horndeski and from
+clustering dark energy, but not from the massive (Yukawa) branch.
+
+\section{Memory signature}
+With the kernel of Ref.~\cite{TIV52}, $\tau_I^2\ddot X+2\tau_I\dot X+\Omega^2(X-X_s)=0$,
+$\Omega^2=1+(k\xi_I/a)^2-\beta_I^2$, acting on the modified source $X_s=(\mu_s-1)\delta$ only, we find:
+\begin{itemize}
+\item \emph{Late, smooth onset.} The memory suppresses the enhancement where the field responds slowly
+($k\xi_I/a\lesssim1$). The removed fraction is insensitive to $a_{\rm on}\in[0.02,0.2]$: 34--41\% / 15--20\% / 2--5\%
+at $k=0.05/0.1/0.3\,h\,$Mpc$^{-1}$ for $\tau_I=0.3$\,Gyr and 67--77\% / 50--53\% / 11--17\% for $\tau_I=1$\,Gyr.
+For $\beta_I=0.1$, $a_{\rm on}=0.02$: $\Delta P/P=-1.5\%,-1.3\%,-0.4\%$ and $\Delta f\sigma_8\simeq-0.2$ to $-0.7\%$.
+\item \emph{$A\propto\Omega_{\rm DE}$.} Same relative fraction, but the absolute imprint is $\le3\times10^{-4}$.
+\item \emph{Abrupt early onset.} The imprint is set by the unspecified initial data of the memory sector
+($+9\%$ to $+0.6\%$ in $P$ at $k=0.05$ as the onset moves from $a=10^{-3}$ to $3\times10^{-2}$): not a prediction.
+\end{itemize}
+Because $\tau_I$ enters both $L_I^2=\xi_I^2+c_I^2\tau_I^2$ (moving the static knee to larger scales) and the lag
+(moving the effective knee to smaller scales), the model ties two otherwise independent shape parameters; testing
+this against a static model with free $L$ and $s$ requires a $\mu_{\rm eff}(k,a)$ table in MGCAMB (exact by the
+equivalence theorem) and is left for the next step. The claimed ISW phase lag of 2--5\% is not reproduced: for an
+optimal ISW$\times$galaxy estimator ($f_{\rm sky}=0.4$, three bins) the total $\Lambda$CDM S/N is 4.3, while the S/N
+of the TIV$-\Lambda$CDM difference is 0.04 at $\beta_I=0.1$.
+
+\section{Conclusions}
+The effective model has a healthy spectral window with a natural UV sign, an exact memory origin of the telegraph
+law, and a consistent Boltzmann implementation. It is \emph{not excluded} by Planck 2018 and eBOSS DR16 data for
+the pilot amplitude in the late-onset reading, but it is not preferred either. Its static sector belongs to the
+Bertschinger--Zukin/Yukawa scalar--tensor class; its memory sector produces a robust large-scale suppression at
+the Stage-IV level in the late-onset reading, whose degeneracy with a static knee shift is untested. To become
+distinguishable the model must (i) derive $\beta_I(a)$, $\eta_I(a)$ from an explicit matter coupling in the
+action, (ii) predict an $\eta_I/\beta_I^2$ relation different from scalar--tensor theory, or (iii) show that the
+memory-induced knee sharpening cannot be absorbed by a static $\mu(k,a)$ with free knee scale and time dependence.
+
+\paragraph{Reproducibility.} MGCAMB patch (diff), validation scripts, likelihood and forecast code, and all JSON
+outputs accompany this draft (folder \texttt{Analiz/5}).
+
+\bibliographystyle{unsrtnat}
+\bibliography{TIV_EFT_PAPER_v2}
+\end{document}

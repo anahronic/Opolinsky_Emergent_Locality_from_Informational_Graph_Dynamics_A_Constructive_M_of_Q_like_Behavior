@@ -1,0 +1,20 @@
+PASS    01_spectral:core_suite (5.5s)
+PASS    01_spectral:verify_review2 (1.7s)
+PASS    01_spectral:verify_review3 (1.1s)
+FAIL    01_spectral:pipelines_rebuild (71.2s)
+  tail: ers\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\matplotlib\font_manager.py", line 1293, in addfont
+    font = ft2font.FT2Font(path)
+           ^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/share/fonts/truetype/chinese/NotoSansSC-Regular.ttf'
+
+PASS    02_physical_model:mori_zwanzig_check (1.6s)
+PASS    02_physical_model:covariant_eq4 (0.2s)
+PASS    02_physical_model:alpha_microscopic (79.1s)
+PASS    03_boltzmann:route_b_pilot (6.0s)
+PASS    03_boltzmann:fisher_forecast (485.2s)
+PASS    06_uv_ir:parameter_scan (494.5s)
+
+counts: {'PASS': 9, 'FAIL': 1, 'SKIPPED': 0, 'BLOCKED': 0}
+saved TEST_RESULTS.json
+
+[exited with code 0]

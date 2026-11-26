@@ -1,0 +1,15 @@
+[camb] `camb` module loaded successfully from /root/tiv/MGCAMB/camb
+[bao.sdss_dr16_baoplus_lrg] Initialized.
+[bao.sdss_dr16_baoplus_qso] Initialized.
+LCDM: chi2(th0)=609.388, profiled=609.201, shift=[ 7.50306272e-04 -5.23823609e-05  6.41739157e-04]  [50s]
+[camb] `camb` module loaded successfully from /root/tiv/MGCAMB/camb
+[bao.sdss_dr16_baoplus_lrg] Initialized.
+[bao.sdss_dr16_baoplus_qso] Initialized.
+beta_I=0.050 eta=0.0000 n=0: chi2_fixed=609.60 chi2_prof=609.39 (dchi2_prof vs LCDM = +0.19); best logA=3.0450 omch2=0.11993 A_pl=1.0004  [173s]
+[camb] `camb` module loaded successfully from /root/tiv/MGCAMB/camb
+[bao.sdss_dr16_baoplus_lrg] Initialized.
+[bao.sdss_dr16_baoplus_qso] Initialized.
+beta_I=0.100 eta=0.0000 n=0: chi2_fixed=674.05 chi2_prof=671.00 (dchi2_prof vs LCDM = +61.80); best logA=3.0452 omch2=0.11985 A_pl=0.9996  [309s]
+[camb] `camb` module loaded successfully from /root/tiv/MGCAMB/camb
+[bao.sdss_dr16_baoplus_lrg] Initialized.
+[bao.sdss_dr16_baoplus_qso] Initialized.

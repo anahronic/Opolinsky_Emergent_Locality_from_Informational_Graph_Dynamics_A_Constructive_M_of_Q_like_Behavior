@@ -1,0 +1,46 @@
+{
+ "C1": {
+  "A": "c_I2 + tau",
+  "B": "3*H*c_I2 + 1",
+  "C": "c_I2*k**2/a**2",
+  "ceff2_correct": 0.4186046511627907,
+  "ceff2_agent": 0.3050847457627119,
+  "note": "dimensional consistency requires [c_I^2] = time (diffusivity) in eq.(4)"
+ },
+ "C2": {
+  "gradient_tau_I": "sum g^2/mu^3 / (1 - sum g^2/mu^2)",
+  "single_mode_exact": "tau_I = 1/(mu+gamma0); Gamma = (mu gamma0 + g^2)/(mu+gamma0)",
+  "numeric": {
+   "true_eigs": [
+    -11.97922943987521,
+    -5.8896307521607625,
+    -0.18113980796402362
+   ],
+   "agent_roots": [
+    -51.06743249567004,
+    -0.1781191057534353
+   ],
+   "corrected_roots": [
+    -315.32724324479886,
+    -0.1811366434691853
+   ],
+   "single_mode_eigs": [
+    -5.890418817555298,
+    -0.1595811824447022
+   ],
+   "single_mode_telegraph": [
+    -5.890418817555297,
+    -0.15958118244470243
+   ]
+  }
+ },
+ "C3": {
+  "c2": "-alpha/xi**4",
+  "statement": "alpha<0 <=> F arises from integrating out a positive-norm scalar of mass 1/xi_I with real linear mixing"
+ },
+ "C4": {
+  "mu_identity": "TIV mu == BZ(B1=1+beta_I^2, lambda1^2=L^2, s=-2) exactly",
+  "gamma_identity": "TIV gamma == BZ(B2=1-eta_I, lambda2^2=L^2, s=-2) exactly",
+  "yukawa_ST": "mu identical; gamma_ST=(1-b2 F)/(1+b2 F): TIV with eta=2b2/(1+b2) differs only by an O(beta^2) knee shift in gamma"
+ }
+}

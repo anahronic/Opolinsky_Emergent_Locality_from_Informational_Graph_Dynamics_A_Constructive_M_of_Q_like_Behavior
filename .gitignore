@@ -58,6 +58,7 @@ cover/
 # Django stuff:
 *.log
 !Test TIU/**/*.log
+!TIV_5_2_Validation/**/*.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal

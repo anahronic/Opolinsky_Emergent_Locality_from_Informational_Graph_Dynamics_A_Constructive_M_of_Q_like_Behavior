@@ -1,0 +1,134 @@
+[
+ {
+  "GRtrans": 0.0002,
+  "beta2": 0.0,
+  "chi2": {
+   "planck_2018_lensing.native": 8.808600698225858,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 584.2322043071696,
+   "bao.sdss_dr16_baoplus_lrg": 5.8198042625038084,
+   "bao.sdss_dr16_baoplus_qso": 10.527914185691687,
+   "total": 609.3885234535909
+  }
+ },
+ {
+  "GRtrans": 0.0002,
+  "beta2": 0.0049,
+  "chi2": {
+   "planck_2018_lensing.native": 10.606871944197426,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 600.9321786736039,
+   "bao.sdss_dr16_baoplus_lrg": 5.826679245373062,
+   "bao.sdss_dr16_baoplus_qso": 9.154718832581564,
+   "total": 626.5204486957559
+  }
+ },
+ {
+  "GRtrans": 0.0002,
+  "beta2": 0.01,
+  "chi2": {
+   "planck_2018_lensing.native": 14.799930666083073,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 655.6720962017948,
+   "bao.sdss_dr16_baoplus_lrg": 6.082275596683257,
+   "bao.sdss_dr16_baoplus_qso": 7.811886916909481,
+   "total": 684.3661893814707
+  }
+ },
+ {
+  "GRtrans": 0.001,
+  "beta2": 0.0,
+  "chi2": {
+   "planck_2018_lensing.native": 8.808600698225858,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 584.2322043071696,
+   "bao.sdss_dr16_baoplus_lrg": 5.8198042625038084,
+   "bao.sdss_dr16_baoplus_qso": 10.527914185691687,
+   "total": 609.3885234535909
+  }
+ },
+ {
+  "GRtrans": 0.001,
+  "beta2": 0.0049,
+  "chi2": {
+   "planck_2018_lensing.native": 9.558486630202538,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 595.0653201837999,
+   "bao.sdss_dr16_baoplus_lrg": 5.805467193273818,
+   "bao.sdss_dr16_baoplus_qso": 9.45296937036158,
+   "total": 619.8822433776378
+  }
+ },
+ {
+  "GRtrans": 0.001,
+  "beta2": 0.01,
+  "chi2": {
+   "planck_2018_lensing.native": 11.034635962346488,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 648.6883925915959,
+   "bao.sdss_dr16_baoplus_lrg": 5.939638342103834,
+   "bao.sdss_dr16_baoplus_qso": 8.386621219245145,
+   "total": 674.0492881152913
+  }
+ },
+ {
+  "GRtrans": 0.01,
+  "beta2": 0.0,
+  "chi2": {
+   "planck_2018_lensing.native": 8.808600698225858,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 584.2322043071696,
+   "bao.sdss_dr16_baoplus_lrg": 5.8198042625038084,
+   "bao.sdss_dr16_baoplus_qso": 10.527914185691687,
+   "total": 609.3885234535909
+  }
+ },
+ {
+  "GRtrans": 0.01,
+  "beta2": 0.0049,
+  "chi2": {
+   "planck_2018_lensing.native": 9.155356617718384,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 583.5564247808475,
+   "bao.sdss_dr16_baoplus_lrg": 5.795137445332345,
+   "bao.sdss_dr16_baoplus_qso": 9.96437827654317,
+   "total": 608.4712971204414
+  }
+ },
+ {
+  "GRtrans": 0.01,
+  "beta2": 0.01,
+  "chi2": {
+   "planck_2018_lensing.native": 9.672994563243753,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 582.902968883556,
+   "bao.sdss_dr16_baoplus_lrg": 5.809477279290085,
+   "bao.sdss_dr16_baoplus_qso": 9.3923360577373,
+   "total": 607.7777767838271
+  }
+ },
+ {
+  "GRtrans": 0.05,
+  "beta2": 0.0,
+  "chi2": {
+   "planck_2018_lensing.native": 8.808600698225858,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 584.2322043071696,
+   "bao.sdss_dr16_baoplus_lrg": 5.8198042625038084,
+   "bao.sdss_dr16_baoplus_qso": 10.527914185691687,
+   "total": 609.3885234535909
+  }
+ },
+ {
+  "GRtrans": 0.05,
+  "beta2": 0.0049,
+  "chi2": {
+   "planck_2018_lensing.native": 8.865717332089623,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 584.1351733866571,
+   "bao.sdss_dr16_baoplus_lrg": 5.805801756999511,
+   "bao.sdss_dr16_baoplus_qso": 10.316116439321382,
+   "total": 609.1228089150676
+  }
+ },
+ {
+  "GRtrans": 0.05,
+  "beta2": 0.01,
+  "chi2": {
+   "planck_2018_lensing.native": 8.9324770032017,
+   "planck_2018_highl_plik.TTTEEE_lite_native": 584.0352651300926,
+   "bao.sdss_dr16_baoplus_lrg": 5.797131447277128,
+   "bao.sdss_dr16_baoplus_qso": 10.098219193749948,
+   "total": 608.8630927743214
+  }
+ }
+]

@@ -1,0 +1,2 @@
+GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian)

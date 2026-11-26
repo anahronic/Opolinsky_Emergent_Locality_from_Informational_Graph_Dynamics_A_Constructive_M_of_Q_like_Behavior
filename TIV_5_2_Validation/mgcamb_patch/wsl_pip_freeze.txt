@@ -1,0 +1,34 @@
+-e git+https://github.com/sfu-cosmo/MGCAMB.git@cb1a03e788c6bb976963555c342f2087496b65c1#egg=camb
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cobaya==3.6.2
+contourpy==1.3.2
+cycler==0.12.1
+Cython==3.3.2
+dill==0.4.1
+fonttools==4.65.0
+getdist==1.7.7
+hiclassy @ file:///root/tiv/hi_class
+idna==3.20
+kiwisolver==1.5.1
+matplotlib==3.10.9
+mpmath==1.3.0
+numpy==2.2.6
+packaging==26.4
+pandas==2.3.3
+pillow==12.3.0
+portalocker==4.4.2
+Py-BOBYQA==1.5.0
+pyparsing==3.3.3
+python-dateutil==3.0.0
+pytz==2026.6
+PyYAML==6.0.4
+RapidFuzz==3.14.5
+requests==2.34.2
+scipy==1.15.3
+six==1.17.0
+sympy==1.14.0
+tqdm==4.70.1
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
